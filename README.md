@@ -81,4 +81,8 @@ MIT
 
 ---
 
-© 2025 Lynn Cole
+```
+Emoji Encoder (2025)
+Lynn Cole
+https://github.com/LynnColeArt/emoji-encoder
+```
