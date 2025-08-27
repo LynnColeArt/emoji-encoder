@@ -63,7 +63,25 @@ function setupActionButtons() {
     });
 }
 
-async function encode() {
+function byteToVariationSelector(byte) {
+    if (byte < 16) {
+        return String.fromCodePoint(0xFE00 + byte);
+    } else {
+        return String.fromCodePoint(0xE0100 + (byte - 16));
+    }
+}
+
+function variationSelectorToByte(char) {
+    const codePoint = char.codePointAt(0);
+    if (codePoint >= 0xFE00 && codePoint <= 0xFE0F) {
+        return codePoint - 0xFE00;
+    } else if (codePoint >= 0xE0100 && codePoint <= 0xE01EF) {
+        return codePoint - 0xE0100 + 16;
+    }
+    return null;
+}
+
+function encode() {
     const message = document.getElementById('secretMessage').value.trim();
     if (!message) {
         showError('Please enter a message to encode');
@@ -71,26 +89,22 @@ async function encode() {
     }
     
     try {
-        const response = await fetch('/api/encode', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ emoji: selectedEmoji, text: message })
-        });
+        const encoder = new TextEncoder();
+        const bytes = encoder.encode(message);
+        let result = selectedEmoji;
         
-        const data = await response.json();
-        
-        if (response.ok) {
-            displayOutput(data.encoded);
-            showHiddenMessage(`Hidden: "${message}"`);
-        } else {
-            showError(data.error);
+        for (const byte of bytes) {
+            result += byteToVariationSelector(byte);
         }
+        
+        displayOutput(result);
+        showHiddenMessage(`Hidden: "${message}"`);
     } catch (err) {
         showError('Failed to encode message');
     }
 }
 
-async function decode() {
+function decode() {
     const text = document.getElementById('encodedText').value.trim();
     if (!text) {
         showError('Please enter text to decode');
@@ -98,25 +112,31 @@ async function decode() {
     }
     
     try {
-        const response = await fetch('/api/decode', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ text })
-        });
+        const chars = Array.from(text);
+        const bytes = [];
+        let foundFirst = false;
         
-        const data = await response.json();
-        
-        if (response.ok) {
-            if (data.decoded) {
-                displayOutput(data.decoded);
-                showHiddenMessage('Successfully decoded!');
-            } else {
-                displayOutput('No hidden message found');
-                hideHiddenMessage();
+        for (const char of chars) {
+            const byte = variationSelectorToByte(char);
+            if (byte !== null) {
+                bytes.push(byte);
+                foundFirst = true;
+            } else if (foundFirst) {
+                break;
             }
-        } else {
-            showError(data.error);
         }
+        
+        if (bytes.length === 0) {
+            displayOutput('No hidden message found');
+            hideHiddenMessage();
+            return;
+        }
+        
+        const decoder = new TextDecoder();
+        const decoded = decoder.decode(new Uint8Array(bytes));
+        
+        displayOutput(decoded);
+        showHiddenMessage('Successfully decoded!');
     } catch (err) {
         showError('Failed to decode message');
     }
