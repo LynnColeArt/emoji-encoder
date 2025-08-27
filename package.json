@@ -1,0 +1,16 @@
+{
+  "name": "emoji-encoder",
+  "version": "1.0.0",
+  "description": "Hide secret messages in plain sight using invisible Unicode variation selectors",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": ["unicode", "steganography", "security", "emoji", "encoding"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
