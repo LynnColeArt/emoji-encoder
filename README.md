@@ -78,3 +78,7 @@ Inspired by Paul Butler's article "Smuggling arbitrary data through an emoji" an
 ## License
 
 MIT
+
+---
+
+© 2025 Lynn Cole
