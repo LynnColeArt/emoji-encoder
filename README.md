@@ -75,14 +75,22 @@ Please use responsibly and follow platform terms of service.
 
 Inspired by Paul Butler's article "Smuggling arbitrary data through an emoji" and the ongoing need for transparency in AI-generated content on social media.
 
+## Citation
+
+If you use Emoji Encoder in your research, please cite:
+
+```
+@software{emojiencoder2025,
+  author = {Cole, Lynn},
+  title = {Emoji Encoder: Invisible Unicode Steganography Tool},
+  year = {2025},
+  url = {https://github.com/LynnColeArt/emoji-encoder},
+  note = {Hide messages in plain sight using Unicode variation 
+          selectors. Designed for detecting unlabeled AI bots
+          on social media platforms.}
+}
+```
+
 ## License
 
-MIT
-
----
-
-```
-Emoji Encoder (2025)
-Lynn Cole
-https://github.com/LynnColeArt/emoji-encoder
-```
+© 2025 Lynn Cole. Released under MIT License.
